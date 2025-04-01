@@ -1,0 +1,7 @@
+
+
+services:
+  check:
+    build:
+      context: .
+      dockerfile: Dockerfile

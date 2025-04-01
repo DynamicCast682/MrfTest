@@ -1,0 +1,28 @@
+networks:
+  wsnetwork:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.32.0.0/16
+
+services:
+  wsserver:
+    build:
+      context: ./wsswerver
+      dockerfile: Dockerfile
+    ports:
+      - "8765:8765"
+    networks:
+      wsnetwork:
+        ipv4_address: 172.32.0.30
+
+  check:
+    build:
+      context: ./wsswerver/connectcheck
+      dockerfile: Dockerfile
+    depends_on:
+      - wsserver
+    networks:
+      wsnetwork:
+        ipv4_address: 172.32.0.31
+      
