@@ -1,9 +1,9 @@
-networks:
-  wsnetwork:
-    driver: bridge
-    ipam:
-      config:
-        - subnet: 172.32.0.0/16
+# networks:
+#   wsnetwork:
+#     driver: bridge
+#     ipam:
+#       config:
+#         - subnet: 172.32.0.0/16
 
 services:
   wsserver:
@@ -27,6 +27,15 @@ services:
     # networks:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.31
+  
+  eslcon:
+    network_mode: "host"
+    build:
+      context: ./ESLcon
+      dockerfile: Dockerfile
+    ports:
+      - "8040:8040"
+
   mrf:
     network_mode: "host"
     build:

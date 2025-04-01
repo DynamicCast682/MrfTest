@@ -1,0 +1,7 @@
+<context name="incoming-default">
+    <extension name="incoming_play_phrase">
+      <condition field="destination_number" expression="^(.*)$">
+        <action application="socket" data="127.0.0.1:8040 async"/>
+      </condition>
+    </extension>
+  </context>

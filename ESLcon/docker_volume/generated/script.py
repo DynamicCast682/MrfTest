@@ -1,0 +1,61 @@
+import ESL
+import socketserver  # Modern replacement for SocketServer
+import logging
+
+
+# con = ESL.ESLconnection('213.171.8.152', '8021', 'JambonzR0ck$')
+
+logging.basicConfig(level=logging.DEBUG)
+log = logging.getLogger('ESL')
+log.info('yes')
+
+class ESLRequestHandler(socketserver.BaseRequestHandler):
+    def setup(self):
+        log.info(f"{self.client_address} connected!")
+        fd = self.request.fileno()
+        log.info(f"File descriptor: {fd}")
+
+        con = ESL.ESLconnection(fd)
+        log.info(f"Connected: {con.connected()}")
+        if con.connected():
+            info = con.getInfo()
+            uuid = info.getHeader("unique-id")
+            log.info(f"UUID: {uuid}")
+            con.execute("answer", "", uuid)
+            
+            # Introduce a delay of 2 seconds (2000 milliseconds)
+            con.execute("sleep", "2000", uuid)
+            
+            # Optionally, play a file after the delay
+            # con.execute("playback", "/path/to/audio/file.wav", uuid)
+
+# Server host is a tuple ('host', port)
+server = socketserver.ThreadingTCPServer(('', 8040), ESLRequestHandler)
+server.serve_forever()
+
+# не удалять
+# if con.connected():
+#     log.info('Connected to FreeSWITCH')
+#     con.events('plain', 'all')
+#     while True:
+#         event = con.recvEvent()
+#         print(event.__dir__())
+#         if event:
+#             event_type = event.getHeader('Event-Name')
+#             if event_type == 'CHANNEL_CREATE':
+#                 caller_id = event.getHeader('Caller-Caller-ID-Number')
+#                 destination = event.getHeader('Caller-Destination-Number')
+#                 uuid = event.getHeader('Channel-Call-UUID')
+                
+#                 log.info(f"Incoming call from {caller_id} to {destination}, UUID: {uuid}")
+                
+#                 # Answer the call
+#                 con.execute("answer", "", uuid)
+                
+#                 # Start audio fork
+#                 command = f"uuid_audio_fork {uuid} start wss://127.0.0.0:8765 mono 16k " + "{}"
+#                 response = con.api(command)
+#                 log.info(f"Audio fork command response: {response}")
+#                 log.info(f"Audio fork command response: {response.getBody()}")
+# else:
+#     print("Не удалось подключиться к Freeswitch")

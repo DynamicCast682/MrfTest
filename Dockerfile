@@ -48,12 +48,17 @@ RUN sed -i 's/<param name="ext-sip-ip" value="\$\${local_ip_v4}"\/>/<param name=
 RUN sed -i 's/<param name="ext-rtp-ip" value="\$\${local_ip_v4}"\/>/<param name="ext-rtp-ip" value="\$\${external_rtp_ip}"\/>/g' \
 /usr/local/freeswitch/conf/sip_profiles/mrf.xml
 
-RUN apt install python3 python3-dev python3-pip -y
+RUN sed -i 's/${sip_h_X-esl-outbound}/127.0.0.1:8040/g' /usr/local/freeswitch/conf/dialplan/mrf.xml
+
+# RUN apt install python3 python3-dev python3-pip -y
 
 
-COPY ./volume/generated/scripts /scripts
-WORKDIR /scripts
-COPY ./volume/generated/script.py ./script.py
+# COPY ./volume/generated/scripts /scripts
+# WORKDIR /scripts
+# COPY ./volume/generated/script.py ./script.py
+
+
+# COPY ./volume/generated/default.xml /usr/local/freeswitch/conf/dialplan/default.xml
 
 
 # CMD ["python3", "script.py"]
