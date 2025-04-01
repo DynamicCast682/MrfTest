@@ -1,0 +1,15 @@
+[Unit]
+Description=FreeSWITCH XML Service
+After=network.target
+
+[Service]
+# Указываем полный путь к Python из виртуального окружения
+ExecStart=/opt/freeswitch_xml_service/.venv/bin/python /opt/freeswitch_xml_service/config.py
+Restart=always
+User=www-data
+Group=www-data
+Environment=PATH=/opt/freeswitch_xml_service/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+
+[Install]
+WantedBy=multi-user.target
+

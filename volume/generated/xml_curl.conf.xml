@@ -1,0 +1,7 @@
+<configuration name="xml_curl.conf" description="cURL XML Gateway">
+  <bindings>
+    <binding name="configuration">
+      <param name="gateway-url" value="http://127.0.0.1:8080/freeswitch/config/sofia" bindings="configuration"/>
+    </binding>
+  </bindings>
+</configuration>

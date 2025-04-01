@@ -1,0 +1,39 @@
+# version: '28'
+services:
+  # service:
+  #   build:
+  #     context: ./XmlService
+  #     dockerfile: Dockerfile
+  srf:
+    image: drachtio/drachtio-server:latest
+    ports:
+      - "9021:9021"
+    environment:
+      - DRACHTIO_ADMIN_TCP_PORT=9022
+      # - DRACHTIO_ADMIN_TLS_PORT=9023
+      - DRACHTIO_TCP_KEEPALIVE_INTERVAL=30
+      - DRACHTIO_SECRET=cymru drachtio
+  # mrf:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   volumes:
+  #     - ./volume/copy:/copydir
+  #   ports:
+  #     - "5060:5060"
+  #     - "5080:5080"
+  #     - "5081:5081"
+  #     - "8021:8021"
+    # command: freeswitch
+    # network_mode: "host"
+    # environment:
+    #   - FREESWITCH_EVENT_SOCKET_PASSWORD=ClueCon # Установка пароля Event Socket
+    # command: >
+    #   --sip-port 5080
+    #   --tls-port 5081
+    #   --event-socket-port 8021
+    #   --password ClueCon
+    #   --rtp-range-start 10000
+    #   --rtp-range-end 20000
+    # cp /usr/local/freeswitch/conf/autoload_configs/xml_curl.conf.xml /copydir
+  

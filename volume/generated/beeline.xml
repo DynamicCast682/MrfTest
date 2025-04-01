@@ -1,0 +1,15 @@
+<include>
+    <gateway name="beeline">
+      <param name="username" value="SIP02SZUU041YB@ip.beeline.ru"/>
+      <param name="password" value="asyUIjh58H!"/>
+      <param name="realm" value="mpbx.sip.beeline.ru"/>
+      <param name="from-user" value="SIP02SZUU041YB@ip.beeline.ru"/>
+      <param name="from-domain" value="mpbx.sip.beeline.ru"/>
+      <param name="proxy" value="mpbx.sip.beeline.ru"/>
+      <param name="expire-seconds" value="800"/>
+      <param name="register" value="true"/>
+      <param name="retry-seconds" value="60"/>
+      <param name="context" value="mrf"/>
+      <param name="caller-id-in-from" value="false"/>
+    </gateway>
+</include>
