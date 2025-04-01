@@ -11,8 +11,8 @@ services:
     build:
       context: ./wsserver
       dockerfile: Dockerfile
-    ports:
-      - "8765:8765"
+    # ports:
+    #   - "8765:8765"
     # networks:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.30
