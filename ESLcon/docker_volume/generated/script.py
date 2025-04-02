@@ -40,28 +40,23 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             con.execute("sleep", "5000", uuid)
             log.info(f"Audio fork command response: {response.getBody()}")
             
-            # send audio
-            with open('test_input_file.raw', 'rb') as f:
-                base64_audio = f.read()
-                # Преобразуем в base64
-                base64_audio = base64.b64encode(base64_audio).decode('utf-8')
-            audio_data = {
-                "type": "playAudio",
-                "data": {
-                    "audioContentType": "raw",  
-                    "sampleRate": 16000,
-                    "audioContent": base64_audio,
-                    "textContent": "yes yes yes yes"
-                }
-            }
-
-            # Преобразуем данные в JSON
-            audio_json = json.dumps(audio_data)
-
-            # Отправляем данные через API
-            command = f"uuid_audio_fork {uuid} send_text {audio_json}"
-            response = con.api(command)
-            log.info(f"send_text response: {response.getBody()}")
+            # send audio stream
+            with open('test_input.raw', 'rb') as f:
+                while chunk := f.read(1024):  # Читаем файл блоками по 1024 байта
+                    base64_audio = base64.b64encode(chunk).decode('utf-8')
+                    audio_data = {
+                        "type": "playAudio",
+                        "data": {
+                            "audioContentType": "raw",
+                            "sampleRate": 16000,
+                            "audioContent": base64_audio,
+                            "textContent": "streaming audio"
+                        }
+                    }
+                    audio_json = json.dumps(audio_data)
+                    command = f"uuid_audio_fork {uuid} send_text {audio_json}"
+                    response = con.api(command)
+                    log.info(f"send_text response: {response.getBody()}")
             
 
 # Server host is a tuple ('host', port)
