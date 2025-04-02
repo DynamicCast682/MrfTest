@@ -138,6 +138,7 @@ RUN make py3mod
 WORKDIR python3
 
 COPY ./docker_volume/generated/script.py ./script.py
+COPY ./docker_volume/generated/test_input.raw ./test_input.raw
 
 # RUN python3 script.py
 
