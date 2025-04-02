@@ -1,0 +1,79 @@
+Включил загрузку модуля в /etc/freeswitch/autoload_configs/modules.conf.xml
+/usr/local/freeswitch/conf/autoload_configs/modules.conf.xml
+
+<load module="mod_xml_curl"/>
+
+настроил /etc/freeswitch/autoload_configs/xml_curl.conf.xml
+/usr/local/freeswitch/conf/autoload_configs/xml_curl.conf.xml
+
+<binding name="configuration">
+    <param name="gateway-url" value="http://127.0.0.1:8080/freeswitch/config/sofia" bindings="configuration"/>
+</binding>
+
+создал контекст в /etc/freeswitch/dialplan/default.xml
+/usr/local/freeswitch/conf/dialplan/mrf.xml
+
+
+  <context name="incoming-default">
+    <extension name="incoming_play_phrase">
+      <!-- Это условие обрабатывает все входящие вызовы -->
+      <condition field="destination_number" expression="^(.*)$">
+        <!-- Отвечаем на звонок -->
+        <action application="answer" data=""/>
+        <!-- Короткая задержка для установления соединения -->
+        <action application="sleep" data="1000"/>
+        <!-- Проигрываем аудиофайл с предустановленной фразой -->
+        <action application="playback" data="/usr/share/freeswitch/sounds/en/us/callie/ivr/8000/ivr-welcome_to_freeswitch.wav"/>
+        <!-- Завершаем вызов -->
+        <action application="hangup" data=""/>
+      </condition>
+    </extension>
+  </context>
+
+
+написал скрипт с загрузкой данных из бд и формированием xml файла из них /opt/freeswitch_xml_service/config.py
+
+настроил его как systemd‑юнит /etc/systemd/system/freeswitch_xml.service
+
+[Unit]
+Description=FreeSWITCH XML Service
+After=network.target
+
+[Service]
+# Указываем полный путь к Python из виртуального окружения
+ExecStart=/opt/freeswitch_xml_service/.venv/bin/python /opt/freeswitch_xml_service/config.py
+Restart=always
+User=www-data
+Group=www-data
+Environment=PATH=/opt/freeswitch_xml_service/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+
+[Install]
+WantedBy=multi-user.target
+
+event_socket.conf.xml
+
+
+nano /usr/local/freeswitch/conf/autoload_configs/event_socket.conf.xml
+
+fs_cli -H 127.0.0.1 -P 8021
+fs_cli -H 0.0.0.0 -P 8021
+
+netstat -aopnt | grep freeswitch
+ps ax | grep freeswitch
+fs_cli -H 127.0.0.1 -P 8021 -p JambonzR0ck$
+
+sofia status gateway beeline
+
+/usr/local/freeswitch/conf/sip_profiles
+nano /usr/local/freeswitch/conf/sip_profiles/mrf.xml
+
+nano /usr/local/freeswitch/conf/sip_profiles/external.xml
+
+/usr/local/freeswitch/conf/vars.xml
+/usr/local/freeswitch/conf/freeswitch.xml
+/usr/local/freeswitch/conf/autoload_configs/sofia.conf.xml
+
+sofia status gateway
+
+/usr/local/src/freeswitch-1.10.12.-release/libs/esl/python3
+/usr/local/freeswitch/conf/autoload_configs/modules.conf.xml 

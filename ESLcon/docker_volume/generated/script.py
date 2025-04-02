@@ -26,6 +26,10 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             # Introduce a delay of 2 seconds (2000 milliseconds)
             con.execute("sleep", "2000", uuid)
             
+            command = f"uuid_audio_fork {uuid} start wss://127.0.0.0:8765 mono 16k " + "{}"
+            response = con.api(command)
+            log.info(f"Audio fork command response: {response.getBody()}")
+            
             # Optionally, play a file after the delay
             # con.execute("playback", "/path/to/audio/file.wav", uuid)
 
