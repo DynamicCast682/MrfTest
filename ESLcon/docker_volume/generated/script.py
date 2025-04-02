@@ -3,6 +3,8 @@ import socketserver  # Modern replacement for SocketServer
 import logging
 import json
 import base64
+from pydub import AudioSegment
+from pydub.utils import make_chunks
 
 
 # con = ESL.ESLconnection('213.171.8.152', '8021', 'JambonzR0ck$')
@@ -41,24 +43,23 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Audio fork command response: {response.getBody()}")
             
             # send audio stream
-            with open('test_input.raw', 'rb') as f:
-                chunk = f.read(1024)
-                while chunk:  # Читаем файл блоками по 1024 байта
-                    base64_audio = base64.b64encode(chunk).decode('utf-8')
-                    audio_data = {
-                        "type": "playAudio",
-                        "data": {
-                            "audioContentType": "raw",
-                            "sampleRate": 16000,
-                            "audioContent": base64_audio,
-                            "textContent": "streaming audio"
-                        }
+            audio = AudioSegment.from_file('test_input.raw', format="raw", frame_rate=16000, channels=2, sample_width=2)
+            chunks = make_chunks(audio, 640)  # Разбиваем аудио на куски по 1024 байта
+            for chunk in chunks:
+                base64_audio = base64.b64encode(chunk.raw_data).decode('utf-8')
+                audio_data = {
+                    "type": "playAudio",
+                    "data": {
+                        "audioContentType": "raw",
+                        "sampleRate": 16000,
+                        "audioContent": base64_audio,
+                        "textContent": "streaming audio"
                     }
-                    audio_json = json.dumps(audio_data)
-                    command = f"uuid_audio_fork {uuid} send_text {audio_json}"
-                    response = con.api(command)
-                    log.info(f"send_text response: {response.getBody()}")
-                    chunk = f.read(1024)
+                }
+                audio_json = json.dumps(audio_data)
+                command = f"uuid_audio_fork {uuid} send_text {audio_json}"
+                response = con.api(command)
+                log.info(f"send_text response: {response.getBody()}")
             
 
 # Server host is a tuple ('host', port)

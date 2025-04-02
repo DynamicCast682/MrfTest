@@ -140,6 +140,8 @@ WORKDIR python3
 COPY ./docker_volume/generated/script.py ./script.py
 COPY ./docker_volume/generated/test_input.raw ./test_input.raw
 
+RUN pip3 install pydub
+
 # RUN python3 script.py
 
 CMD ["python3", "script.py"]
