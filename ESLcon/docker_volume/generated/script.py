@@ -35,6 +35,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             
             command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16k {json.dumps(metadate)}"
             response = con.api(command)
+            con.execute("sleep", "5000", uuid)
             log.info(f"Audio fork command response: {response.getBody()}")
             
             # Optionally, play a file after the delay

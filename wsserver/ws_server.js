@@ -11,7 +11,7 @@ const wss = new WebSocket.Server({
   port,
   handleProtocols: (protocols, req) => {
     console.log(protocols)
-    return 'audiostream.drachtio.org';
+    return 'audio.drachtio.org';
   }
 });
  
