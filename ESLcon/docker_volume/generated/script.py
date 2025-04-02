@@ -42,7 +42,8 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             
             # send audio stream
             with open('test_input.raw', 'rb') as f:
-                while chunk := f.read(1024):  # Читаем файл блоками по 1024 байта
+                chunk = f.read(1024)
+                while chunk:  # Читаем файл блоками по 1024 байта
                     base64_audio = base64.b64encode(chunk).decode('utf-8')
                     audio_data = {
                         "type": "playAudio",
@@ -57,6 +58,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                     command = f"uuid_audio_fork {uuid} send_text {audio_json}"
                     response = con.api(command)
                     log.info(f"send_text response: {response.getBody()}")
+                    chunk = f.read(1024)
             
 
 # Server host is a tuple ('host', port)
