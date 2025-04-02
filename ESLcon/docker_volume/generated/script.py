@@ -61,6 +61,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             # Отправляем данные через API
             command = f"uuid_audio_fork {uuid} send_text {audio_json}"
             response = con.api(command)
+            log.info(f"send_text response: {response.getBody()}")
             
 
 # Server host is a tuple ('host', port)
