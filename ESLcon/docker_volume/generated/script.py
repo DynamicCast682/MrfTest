@@ -2,6 +2,7 @@ import ESL
 import socketserver  # Modern replacement for SocketServer
 import logging
 import json
+import fnmatch
 import base64
 from pydub import AudioSegment
 from pydub.utils import make_chunks
@@ -48,9 +49,13 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 event = con.recvEvent()
                 if event:
                     event_name = event.getHeader("Event-Name")
-                    log.info(f"Received event: {event_name}")
+                    # log.info(f"Received event: {event_name}")
                     
                     # Завершите звонок, если канал закрыт
+                    if fnmatch.fnmatch(event_name.lower(), "*audio*"):
+                        log.info(f"Audio event detected: {event_name}")
+                        audio_data = event.getBody()
+                        log.info(f"Audio data: {audio_data}")
                     if event_name == "CHANNEL_HANGUP":
                         log.info("Channel hangup detected. Stopping audio fork.")
                         con.api(f"uuid_audio_fork {uuid} stop")
