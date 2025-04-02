@@ -24,6 +24,8 @@ services:
   #     dockerfile: Dockerfile
   #   depends_on:
   #     - wsserver
+  #   environment:
+  #     - WS_SERVER_IP=127.0.0.1:8040
     # networks:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.31
