@@ -3,6 +3,8 @@ const fs = require('fs');
 const argv = require('minimist')(process.argv.slice(2));
 const recordingPath = argv._.length ? argv._[0] : '/tmp/audio.raw';
 const port = 8765
+
+const test_input_file = 'test_input.raw';
 let wstream;
 
 console.log(`listening on port ${port}, writing incoming raw audio to file ${recordingPath}`);

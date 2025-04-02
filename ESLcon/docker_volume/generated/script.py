@@ -2,6 +2,7 @@ import ESL
 import socketserver  # Modern replacement for SocketServer
 import logging
 import json
+import base64
 
 
 # con = ESL.ESLconnection('213.171.8.152', '8021', 'JambonzR0ck$')
@@ -33,13 +34,34 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             }
             log.info(f"Metadata: {metadate}")
             
+            # receive audio
             command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16k {json.dumps(metadate)}"
             response = con.api(command)
             con.execute("sleep", "5000", uuid)
             log.info(f"Audio fork command response: {response.getBody()}")
             
-            # Optionally, play a file after the delay
-            # con.execute("playback", "/path/to/audio/file.wav", uuid)
+            # send audio
+            with open('test_input_file.raw', 'rb') as f:
+                base64_audio = f.read()
+                # Преобразуем в base64
+                base64_audio = base64.b64encode(base64_audio).decode('utf-8')
+            audio_data = {
+                "type": "playAudio",
+                "data": {
+                    "audioContentType": "raw",  
+                    "sampleRate": 16000,
+                    "audioContent": base64_audio,
+                    "textContent": "yes yes yes yes"
+                }
+            }
+
+            # Преобразуем данные в JSON
+            audio_json = json.dumps(audio_data)
+
+            # Отправляем данные через API
+            command = f"uuid_audio_fork {uuid} send_text {audio_json}"
+            response = con.api(command)
+            
 
 # Server host is a tuple ('host', port)
 server = socketserver.ThreadingTCPServer(('', 8040), ESLRequestHandler)
