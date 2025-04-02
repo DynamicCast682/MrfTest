@@ -12,9 +12,9 @@
       <!-- Это условие обрабатывает все входящие вызовы -->
       <condition field="destination_number" expression="^(.*)$">
         <!-- Отвечаем на звонок -->
-        <action application="answer" data=""/>
+        <!-- <action application="answer" data=""/> -->
         <!-- Короткая задержка для установления соединения -->
-        <action application="sleep" data="1000"/>
+        <!-- <action application="sleep" data="1000"/> -->
         <!-- Проигрываем аудиофайл с предустановленной фразой -->
         <!-- <action application="playback" data="/usr/share/freeswitch/sounds/en/us/callie/ivr/8000/ivr-welcome_to_freeswitch.wav"/> -->
         <!-- <action application="socket"  /> -->
