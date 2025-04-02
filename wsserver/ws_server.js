@@ -2,7 +2,7 @@ const WebSocket = require('ws');
 const fs = require('fs');
 const argv = require('minimist')(process.argv.slice(2));
 const recordingPath = argv._.length ? argv._[0] : '/tmp/audio.raw';
-const port = argv.port && parseInt(argv.port) ? parseInt(argv.port) : 3001
+const port = 8765
 let wstream;
 
 console.log(`listening on port ${port}, writing incoming raw audio to file ${recordingPath}`);
