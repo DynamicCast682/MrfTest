@@ -43,8 +43,8 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Audio fork command response: {response.getBody()}")
             
             # send audio stream
-            audio = AudioSegment.from_file('test_input.raw', format="raw", frame_rate=16000, channels=2, sample_width=2)
-            chunks = make_chunks(audio, 640)  # Разбиваем аудио на куски по 1024 байта
+            audio = AudioSegment.from_file('test_input.raw', format="raw", frame_rate=16000, channels=1)
+            chunks = make_chunks(audio, 1024)  # Разбиваем аудио на куски по 1024 байта
             for chunk in chunks:
                 base64_audio = base64.b64encode(chunk.raw_data).decode('utf-8')
                 audio_data = {
@@ -53,7 +53,6 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                         "audioContentType": "raw",
                         "sampleRate": 16000,
                         "audioContent": base64_audio,
-                        "textContent": "streaming audio"
                     }
                 }
                 audio_json = json.dumps(audio_data)
