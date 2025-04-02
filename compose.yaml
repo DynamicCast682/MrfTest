@@ -37,17 +37,17 @@ services:
       - "8040:8040"
 
   mrf:
-    # network_mode: "host"
+    network_mode: "host"
     build:
       context: .
       dockerfile: Dockerfile
     volumes:
       - ./volume/copy:/copydir
-    ports:
-      - "5060:5060"
-      - "5080:5080"
-      - "5081:5081"
-      - "8021:8021"
+    # ports:
+    #   - "5060:5060"
+    #   - "5080:5080"
+    #   - "5081:5081"
+    #   - "8021:8021"
       
 
 
