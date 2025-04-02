@@ -37,10 +37,10 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Metadata: {metadate}")
             
             # receive audio
-            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16k {json.dumps(metadate)}"
-            response = con.api(command)
-            con.execute("sleep", "5000", uuid)
-            log.info(f"Audio fork command response: {response.getBody()}")
+            # command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16k {json.dumps(metadate)}"
+            # response = con.api(command)
+            # con.execute("sleep", "5000", uuid)
+            # log.info(f"Audio fork command response: {response.getBody()}")
             
             # send audio stream
             audio = AudioSegment.from_file('test_input.raw', format="raw", frame_rate=16000, channels=1)
@@ -56,9 +56,12 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                     }
                 }
                 audio_json = json.dumps(audio_data)
+                log.info(f"Audio JSON: {audio_json}")
                 command = f"uuid_audio_fork {uuid} send_text {audio_json}"
                 response = con.api(command)
                 log.info(f"send_text response: {response.getBody()}")
+            
+            log.info('END')
             
 
 # Server host is a tuple ('host', port)
