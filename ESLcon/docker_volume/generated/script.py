@@ -1,6 +1,7 @@
 import ESL
 import socketserver  # Modern replacement for SocketServer
 import logging
+import json
 
 
 # con = ESL.ESLconnection('213.171.8.152', '8021', 'JambonzR0ck$')
@@ -25,8 +26,14 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             
             # Introduce a delay of 2 seconds (2000 milliseconds)
             con.execute("sleep", "2000", uuid)
+            metadate = {
+                "callId": info.getHeader("variable_sip_call_id"),
+                "to": info.getHeader("variable_sip_to_uri"),
+                "from": info.getHeader("variable_sip_from_uri"),
+            }
+            log.info(f"Metadata: {metadate}")
             
-            command = f"uuid_audio_fork {uuid} start wss://127.0.0.0:8765 mono 16k " + "{}"
+            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16k {json.dumps(metadate)}"
             response = con.api(command)
             log.info(f"Audio fork command response: {response.getBody()}")
             
