@@ -43,23 +43,45 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             # log.info(f"Audio fork command response: {response.getBody()}")
             
             # send audio stream
-            audio = AudioSegment.from_file('test_input.raw', format="raw", frame_rate=16000, channels=1)
-            chunks = make_chunks(audio, 1024)  # Разбиваем аудио на куски по 1024 байта
-            for chunk in chunks:
-                base64_audio = base64.b64encode(chunk.raw_data).decode('utf-8')
-                audio_data = {
-                    "type": "playAudio",
-                    "data": {
-                        "audioContentType": "raw",
-                        "sampleRate": 16000,
-                        "audioContent": base64_audio,
-                    }
+            sample_width = 2
+            
+            audio = AudioSegment.from_file('test_input.raw',
+                                           format="raw", 
+                                           frame_rate=16000, 
+                                           channels=1, 
+                                           sample_width=sample_width)
+            audio_data = {
+                "type": "playAudio",
+                "data": {
+                    "audioContentType": "raw",
+                    "sampleRate": 16000,
+                    "audioContent": base64.b64encode(audio.raw_data).decode('utf-8'),
+                    "textContent": "Playing audio file"
                 }
-                audio_json = json.dumps(audio_data)
-                log.info(f"Audio JSON: {audio_json}")
-                command = f"uuid_audio_fork {uuid} send_text {audio_json}"
-                response = con.api(command)
-                log.info(f"send_text response: {response.getBody()}")
+            }
+            audio_json = json.dumps(audio_data)
+            log.info(f"Audio JSON: {audio_json}")
+            command = f"uuid_audio_fork {uuid} send_text {audio_json}"
+            response = con.api(command)
+            log.info(f"send_text response: {response.getBody()}")
+        
+            # chunks = make_chunks(audio, chunk_size)
+            # for chunk in chunks:
+            #     base64_audio = base64.b64encode(chunk.raw_data).decode('utf-8')
+            #     audio_data = {
+            #         "type": "playAudio",
+            #         "data": {
+            #             "audioContentType": "raw",
+            #             "sampleRate": 16000,
+            #             "audioContent": base64_audio,
+            #             "textContent": "Playing audio file"
+            #         }
+            #     }
+            #     audio_json = json.dumps(audio_data)
+            #     log.info(f"Audio JSON: {audio_json}")
+            #     command = f"uuid_audio_fork {uuid} send_text {audio_json}"
+            #     response = con.api(command)
+            #     log.info(f"send_text response: {response.getBody()}")
             
             log.info('END')
             
