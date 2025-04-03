@@ -20,6 +20,32 @@ log.info('yes')
 queue = Queue()
 
 class ESLRequestHandler(socketserver.BaseRequestHandler):
+    def send_freeswitch_event(self, con, uuid, base64_audio):
+        event = ESL.ESLevent("CUSTOM", "mod_audio_fork::play_audio")
+        event.addHeader("Event-Name", "CUSTOM")
+        event.addHeader("Event-Subclass", "mod_audio_fork::play_audio")
+        event.addHeader("unique-id", uuid)
+
+        # body = {
+        #     "audioContentType": "raw",
+        #     "sampleRate": 8000,
+        #     "textContent": "Hi there! How can we help?",
+        #     "file": "/tmp/7dd5e34e-5db4-4edb-a166-757e5d29b941_2.tmp.r8"
+        # }
+        body = {
+            "type": "playAudio",
+            "data": {
+            "audioContentType": "raw",
+            "sampleRate": 16000,
+            "audioContent": base64_audio,
+            "textContent": "Hi there! How can we help?"
+            }
+        }
+        event.addBody(json.dumps(body))
+
+        log.info(f"Sending FreeSWITCH event: {body}")
+        con.sendEvent(event)
+
     def setup(self):
         log.info(f"{self.client_address} connected!")
         fd = self.request.fileno()
@@ -33,8 +59,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"UUID: {uuid}")
             con.execute("answer", "", uuid)
             
-            # Introduce a delay of 2 seconds (2000 milliseconds)
-            # con.execute("sleep", "2000", uuid)
+            
             metadate = {
                 "callId": info.getHeader("variable_sip_call_id"),
                 "to": info.getHeader("variable_sip_to_uri"),
@@ -42,51 +67,27 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             }
             log.info(f"Metadata: {metadate}")
             
-            # receive audio
+            
             command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16k {json.dumps(metadate)}"
             response = con.api(command)
-            # con.execute("sleep", "5000", uuid)
             log.info(f"Audio fork command response: {response.getBody()}")
             
-            # send audio stream
-            sample_width = 2
             
-            # events = set()
-            # while True:
-            #     event = con.recvEvent()
-            #     event.add(event.getHeader('Event-Name'))
+            
             with connect('ws://localhost:5600') as websocket:
                 while True:
-                    # event = con.recvEvent()
                     try:
                         
                         message = websocket.recv()
+                        self.send_freeswitch_event(con, uuid, message)
                         log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
-                        audio_content = {
-                            "type": "playAudio",
-                            "data": {
-                                "audioContentType": "raw",
-                                "sampleRate": 16000,
-                                "audioContent": message,
-                                # "textContent": "Hi there!  How can we help?"
-                                
-                            }
-                        }
-                        # command = f"uuid_audio_fork {uuid} send_text {json.dumps(audio_content)}"
-                        response = con.execute(
-                            'uuid_audio_fork',
-                            uuid,
-                            'send_text',
-                            json.dumps(audio_content)
-                        )
-                        log.info(f"Audio fork command response: {response.getBody()}")
+                        
                     except Exception as e:
                         log.error(f"WebSocket error: {e}")
                         break
             log.info('END')
             
 
-# Server host is a tuple ('host', port)
 server = socketserver.ThreadingTCPServer(('', 8040), ESLRequestHandler)
 server.serve_forever()
 
