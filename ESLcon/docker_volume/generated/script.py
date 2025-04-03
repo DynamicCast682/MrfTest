@@ -48,7 +48,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
         res = con.sendEvent(event)
         
         log.info(f"Response: {res}")
-        log.info(f"Event: {event.__str__()}")
+        log.info(f"Event: {event.__dir__()}")
         log.info(f"Sending FreeSWITCH event: {body.__str__()[:100]}")
         
 
@@ -74,22 +74,22 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Metadata: {metadate}")
             
             
-            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16k {json.dumps(metadate)}"
+            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16000 {json.dumps(metadate)} true true 16000"
             response = con.api(command)
             log.info(f"Audio fork command response: {response.getBody()}")
             
             
             
-            with connect('ws://localhost:5600') as websocket:
-                while True:
-                    try:
-                        message = websocket.recv()
-                        self.send_freeswitch_event(con, uuid, message)
-                        log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
+            # with connect('ws://localhost:5600') as websocket:
+            #     while True:
+            #         try:
+            #             message = websocket.recv()
+            #             self.send_freeswitch_event(con, uuid, message)
+            #             log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
                         
-                    except Exception as e:
-                        log.error(f"WebSocket error: {e}")
-                        break
+            #         except Exception as e:
+            #             log.error(f"WebSocket error: {e}")
+            #             break
             log.info('END')
             
 
