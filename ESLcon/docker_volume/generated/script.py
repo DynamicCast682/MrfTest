@@ -63,7 +63,8 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                                 "audioContentType": "raw",
                                 "sampleRate": 16000,
                                 "audioContent": message,
-                                "textContent": "Hi there!  How can we help?"
+                                # "textContent": "Hi there!  How can we help?"
+                                
                             }
                         }
                         command = f"uuid_audio_fork {uuid} send_text {json.dumps(audio_content)}"
