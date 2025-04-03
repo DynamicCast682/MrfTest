@@ -52,7 +52,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             sample_width = 2
             with connect('ws://localhost:5600') as websocket:
                 while True:
-                    event = con.recvEvent()
+                    # event = con.recvEvent()
                     try:
                         
                         message = websocket.recv()
