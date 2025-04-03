@@ -21,9 +21,10 @@ queue = Queue()
 
 class ESLRequestHandler(socketserver.BaseRequestHandler):
     def send_freeswitch_event(self, con, uuid, base64_audio):
-        event = ESL.ESLevent("CUSTOM", "mod_audio_fork::play_audio")
-        event.addHeader("Event-Name", "CUSTOM")
-        event.addHeader("Event-Subclass", "mod_audio_fork::play_audio")
+        # event = ESL.ESLevent("CUSTOM", "mod_audio_fork::play_audio")
+        # event.addHeader("Event-Name", "CUSTOM")
+        # event.addHeader("Event-Subclass", "mod_audio_fork::play_audio")
+        event = ESL.ESLevent("mod_audio_fork::play_audio")
         event.addHeader("unique-id", uuid)
 
         # body = {
@@ -33,7 +34,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
         #     "file": "/tmp/7dd5e34e-5db4-4edb-a166-757e5d29b941_2.tmp.r8"
         # }
         body = {
-            "type": "playAudio",
+            "type": "playAudioSSSSS",
             "data": {
             "audioContentType": "raw",
             "sampleRate": 16000,
@@ -77,7 +78,6 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             with connect('ws://localhost:5600') as websocket:
                 while True:
                     try:
-                        
                         message = websocket.recv()
                         self.send_freeswitch_event(con, uuid, message)
                         log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
