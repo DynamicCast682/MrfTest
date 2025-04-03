@@ -50,6 +50,11 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             
             # send audio stream
             sample_width = 2
+            
+            # events = set()
+            # while True:
+            #     event = con.recvEvent()
+            #     event.add(event.getHeader('Event-Name'))
             with connect('ws://localhost:5600') as websocket:
                 while True:
                     # event = con.recvEvent()
@@ -58,7 +63,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                         message = websocket.recv()
                         log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
                         audio_content = {
-                            "type": "playAudiosssss",
+                            "type": "playAudio",
                             "data": {
                                 "audioContentType": "raw",
                                 "sampleRate": 16000,
@@ -67,8 +72,13 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                                 
                             }
                         }
-                        command = f"uuid_audio_fork {uuid} send_text {json.dumps(audio_content)}"
-                        response = con.api(command)
+                        # command = f"uuid_audio_fork {uuid} send_text {json.dumps(audio_content)}"
+                        response = con.execute(
+                            'uuid_audio_fork',
+                            uuid,
+                            'send_text',
+                            json.dumps(audio_content)
+                        )
                         log.info(f"Audio fork command response: {response.getBody()}")
                     except Exception as e:
                         log.error(f"WebSocket error: {e}")
