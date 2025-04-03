@@ -58,7 +58,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                         message = websocket.recv()
                         log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
                         audio_content = {
-                            "type": "playAudio",
+                            "type": "playAudiosssss",
                             "data": {
                                 "audioContentType": "raw",
                                 "sampleRate": 16000,
