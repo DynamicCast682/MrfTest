@@ -13,7 +13,7 @@ from queue import Queue
 
 # con = ESL.ESLconnection('213.171.8.152', '8021', 'JambonzR0ck$')
 
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 log = logging.getLogger('ESL')
 log.info('yes')
 
