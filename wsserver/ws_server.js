@@ -7,6 +7,22 @@ const port = 8765
 const test_input_file = 'test_input.raw';
 let wstream;
 
+let targetWsServer;
+
+const targetWss = new WebSocket.Server({ port: 5600 });
+targetWss.on('connection', (ws) => {
+  console.log('Target WebSocket server received a connection');
+  targetWsServer = ws;
+
+  ws.on('message', (message) => {
+    console.log(`Target WebSocket server received message of length ${message.length}`);
+  });
+
+  ws.on('close', (code, reason) => {
+    console.log(`Target WebSocket server connection closed ${code}:${reason}`);
+  });
+});
+
 console.log(`listening on port ${port}, writing incoming raw audio to file ${recordingPath}`);
 
 const wss = new WebSocket.Server({ 
@@ -19,20 +35,25 @@ const wss = new WebSocket.Server({
  
 wss.on('connection', (ws, req) => {
   console.log(`received connection from ${req.connection.remoteAddress}`);
-  wstream = fs.createWriteStream(recordingPath);
-
+  
   ws.on('message',  (message) => {
     if (typeof message === 'string') {
       console.log(`received message: ${message}`);
     }
     else if (message instanceof Buffer) {
       console.log(`received buffer of length ${message.length}`);
-      wstream.write(message);
+      if (targetWsServer && targetWsServer.readyState === WebSocket.OPEN) {
+        targetWsServer.send(message);
+      } else {
+        console.error('Target WebSocket server is not open');
+      }
     }
   });
 
   ws.on('close', (code, reason) => {
     console.log(`socket closed ${code}:${reason}`);
-    wstream.end();
+    if (targetWsServer) {
+      targetWsServer.close();
+    }
   });
 });

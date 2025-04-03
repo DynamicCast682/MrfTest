@@ -1,14 +1,21 @@
 import asyncio
 import websockets
 import logging
+import pickle
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
 
+data = []
 async def handle_audio(websocket):
     log.info("WebSocket connection established")
     async for message in websocket:
       log.info(f"Received message: {message}")
+    #   if len(data) > 2000:
+    #       with open("received_audio.dat", "wb") as audio_file:
+    #           pickle.dump(data, audio_file)
+    #           log.info("Saved data to received_audio.dat")
+      
     # with open("received_audio.raw", "wb") as audio_file:
     #     try:
     #         async for message in websocket:
