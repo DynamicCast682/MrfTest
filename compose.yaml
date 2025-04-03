@@ -11,8 +11,9 @@ services:
     build:
       context: ./wsserver
       dockerfile: Dockerfile
-    # ports:
-    #   - "8765:8765"
+    ports:
+      - "8765:8765"
+      - "5600:5600"
     # networks:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.30
@@ -38,6 +39,11 @@ services:
     ports:
       - "8040:8040"
 
+  # concheck:
+  #   network_mode: "host"
+  #   build:
+  #     context: ./wsserver/connectcheck
+  #     dockerfile: Dockerfile
   mrf:
     network_mode: "host"
     build:

@@ -57,3 +57,12 @@ wss.on('connection', (ws, req) => {
     }
   });
 });
+
+// setInterval(() => {
+//   if (targetWsServer && targetWsServer.readyState === WebSocket.OPEN) {
+//     targetWsServer.send('ssss');
+//     console.log('sent test message to target WebSocket server');
+//   } else {
+//     console.error('Target WebSocket server is not open');
+//   }
+// }, 1000);
