@@ -24,8 +24,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
         # event = ESL.ESLevent("CUSTOM", "mod_audio_fork::play_audio")
         # event.addHeader("Event-Name", "CUSTOM")
         # event.addHeader("Event-Subclass", "mod_audio_fork::play_audio")
-        event = ESL.ESLevent("mod_audio_fork::play_audiosssss")
-        event.addHeader("unique-id", uuid)
+        
 
         # body = {
         #     "audioContentType": "raw",
@@ -33,8 +32,11 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
         #     "textContent": "Hi there! How can we help?",
         #     "file": "/tmp/7dd5e34e-5db4-4edb-a166-757e5d29b941_2.tmp.r8"
         # }
+        
+        event = ESL.ESLevent("mod_audio_fork::play_audio")
+        event.addHeader("unique-id", uuid)
         body = {
-            "type": "playAudioSSSSS",
+            "type": "playAudio",
             "data": {
                 "audioContentType": "raw",
                 "sampleRate": 16000,
@@ -43,7 +45,10 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             }
         }
         event.addBody(json.dumps(body))
-        con.sendEvent(event)
+        res = con.sendEvent(event)
+        
+        log.info(f"Response: {res}")
+        log.info(f"Event: {event.__str__()}")
         log.info(f"Sending FreeSWITCH event: {body.__str__()[:100]}")
         
 
