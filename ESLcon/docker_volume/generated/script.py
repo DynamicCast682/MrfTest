@@ -74,7 +74,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Metadata: {metadate}")
             
             
-            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16000 {json.dumps(metadate)}"
+            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16000 {json.dumps(metadate)} true"
             # true true 16000
             response = con.api(command)
             log.info(f"Audio fork command response: {response.getBody()}")
