@@ -46,8 +46,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
         res = con.sendEvent(event)
         
         log.info(f"Response: {res}")
-        log.info(f"Event: {event.__dir__()}")
-        log.info(f"Sending FreeSWITCH event: {body.__str__()[:100]}")
+        # log.info(f"Sending FreeSWITCH event: {body.__str__()[:100]}")
         
 
     def setup(self):
@@ -82,7 +81,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 event = con.recvEvent()
                 name = event.getHeader('Event-Name')
                 subclass = event.getHeader('Event-Subclass')
-                log.info(f"Event name: {name} {subclass}")
+                log.info(f"Event name: {name} {subclass} {type(subclass)}")
                 
                 if type(subclass) is str:
                     if fnmatch.fnmatch(subclass.lower(), '*audio*fork*play'):
@@ -92,6 +91,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                     break
                 self.send_freeswitch_event(con, uuid, 'asdfasdf==')
             con.disconnect()
+            # /events plain CUSTOM mod_audio_fork::play_audio
             
             # with connect('ws://localhost:5600') as websocket:
             #     while True:
