@@ -77,3 +77,6 @@ sofia status gateway
 
 /usr/local/src/freeswitch-1.10.12.-release/libs/esl/python3
 /usr/local/freeswitch/conf/autoload_configs/modules.conf.xml 
+
+ssh root@213.171.8.152
+t72LBW1q-QRXcd
