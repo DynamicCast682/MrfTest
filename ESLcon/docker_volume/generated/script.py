@@ -74,10 +74,21 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Metadata: {metadate}")
             
             
-            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16000 bugname {json.dumps(metadate)} true true 16000"
+            command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16000 {json.dumps(metadate)}"
+            # true true 16000
             response = con.api(command)
             log.info(f"Audio fork command response: {response.getBody()}")
             
+            command = f"uuid_audio_fork {uuid} start"
+            # true true 16000
+            response = con.api(command)
+            log.info(f"Audio fork command response: {response.getBody()}")
+            
+            while True:
+                event = con.recvEvent()
+                name = event.getHeader('Event-Name')
+                if fnmatch.fnmatch(name.lower(), '*audio*fork*'):
+                    log.info(f"Event name: {name}")
             
             
             # with connect('ws://localhost:5600') as websocket:
