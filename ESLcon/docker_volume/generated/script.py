@@ -86,7 +86,8 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 subclass = event.getHeader('Event-Subclass')
                 log.info(f"Event name: {name} {subclass}")
                 
-                if fnmatch.fnmatch(subclass.lower(), '*audio*fork*'):
+                if fnmatch.fnmatch(subclass.lower(), '*audio*fork*play'):
+                    log.info(f"Event name: {event.getBody()}")
                     break
             
             
