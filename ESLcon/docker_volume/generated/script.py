@@ -83,6 +83,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             #         log.info(f"Event name: {event.getBody()}")
             #         break
             if name == 'SERVER_DISCONNECTED':
+                con.disconnect()
                 break
     
     def resend_audio(self, conn, uuid):
@@ -92,8 +93,8 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 try:
                     message = websocket.recv()
                     log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
-                    # self.send_freeswitch_event(conn, uuid, message)
-                    self.send_text(conn, uuid, message)
+                    self.send_freeswitch_event(conn, uuid, message)
+                    # self.send_text(conn, uuid, message)
                 except Exception as e:
                     log.error(f"WebSocket error: {e}")
                     break
@@ -131,7 +132,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 "audioContentType": "raw",
                 "sampleRate": 16000,
                 "audioContent": base64_audio,
-                "textContent": "Hi there! How can we help?"
+                # "textContent": "Hi there! How can we help?"
             }
         }
         event.addBody(json.dumps(body))
