@@ -80,3 +80,7 @@ sofia status gateway
 
 ssh root@213.171.8.152
 t72LBW1q-QRXcd
+
+docker compose down && git pull && docker compose up --build -d
+docker compose logs eslcon -f -t
+docker compose logs wsserver -f -t
