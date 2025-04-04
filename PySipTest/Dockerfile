@@ -2,7 +2,7 @@
 
 FROM python:3.9
 
-RUN pip install pysip
+RUN pip install PySIPio
 
 COPY . /app
 
