@@ -42,7 +42,7 @@ wss.on('connection', (ws, req) => {
     }
     else if (message instanceof Buffer) {
       console.log(`received buffer of length ${message.length}`);
-      ws.send(message)
+      // ws.send(message)
       // if (targetWsServer && targetWsServer.readyState === WebSocket.OPEN) {
       //   const base64Message = message.toString('base64'); // Convert message to Base64
       //   console.log('sending base64 message: ', base64Message.length);

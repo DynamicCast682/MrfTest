@@ -39,24 +39,24 @@ services:
     ports:
       - "8040:8040"
   
-  pysip:
-    network_mode: "host"
-    build:
-      context: ./PySipTest
-      dockerfile: Dockerfile
+  # pysip:
+  #   network_mode: "host"
+  #   build:
+  #     context: ./PySipTest
+  #     dockerfile: Dockerfile
 
   # concheck:
   #   network_mode: "host"
   #   build:
   #     context: ./wsserver/connectcheck
   #     dockerfile: Dockerfile
-  # mrf:
-  #   network_mode: "host"
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile
-  #   volumes:
-  #     - ./volume/copy:/copydir
+  mrf:
+    network_mode: "host"
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./volume/copy:/copydir
     # ports:
     #   - "5060:5060"
     #   - "5080:5080"

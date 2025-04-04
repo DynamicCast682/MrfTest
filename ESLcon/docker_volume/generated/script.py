@@ -79,16 +79,14 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             response = con.api(command)
             log.info(f"Audio fork command response: {response.getBody()}")
             
-            command = f"uuid_audio_fork {uuid} start"
-            # true true 16000
-            response = con.api(command)
-            log.info(f"Audio fork command response: {response.getBody()}")
-            
             while True:
                 event = con.recvEvent()
                 name = event.getHeader('Event-Name')
-                if fnmatch.fnmatch(name.lower(), '*audio*fork*'):
-                    log.info(f"Event name: {name}")
+                subclass = event.getHeader('Event-Subclass')
+                log.info(f"Event name: {name} {subclass}")
+                
+                if fnmatch.fnmatch(subclass.lower(), '*audio*fork*'):
+                    break
             
             
             # with connect('ws://localhost:5600') as websocket:
