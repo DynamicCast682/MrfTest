@@ -6,6 +6,8 @@ import json
 import fnmatch
 import asyncio
 import base64
+import threading
+import time
 from pydub import AudioSegment
 from pydub.utils import make_chunks
 from queue import Queue
@@ -76,20 +78,17 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             response = con.api(command)
             log.info(f"Audio fork command response: {response.getBody()}")
             
-            con.events('plain', 'all')
-            while True:
-                event = con.recvEvent()
-                name = event.getHeader('Event-Name')
-                subclass = event.getHeader('Event-Subclass')
-                log.info(f"Event name: {name} {subclass} {type(subclass)}")
-                
-                if type(subclass) is str:
-                    if fnmatch.fnmatch(subclass.lower(), '*audio*fork*play'):
-                        log.info(f"Event name: {event.getBody()}")
-                        break
-                if name == 'SERVER_DISCONNECTED':
-                    break
-                self.send_freeswitch_event(con, uuid, 'asdfasdf==')
+            
+            plain_events_thread = threading.Thread(target=self.plain_events, args=(con,))
+            plain_events_thread.daemon = True
+            plain_events_thread.start()
+
+            # Start resend_audio in a separate thread
+            resend_audio_thread = threading.Thread(target=self.resend_audio, args=(con, uuid))
+            resend_audio_thread.daemon = True
+            resend_audio_thread.start()
+            log.info("Both plain_events and resend_audio threads started.")
+            time.sleep(20)
             con.disconnect()
             # /events plain CUSTOM mod_audio_fork::play_audio
             
@@ -105,6 +104,34 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             #             break
             log.info('END')
             self.finish()
+            
+    def plain_events(self, con):
+        con.events('plain', 'all')
+        while True:
+            event = con.recvEvent()
+            name = event.getHeader('Event-Name')
+            subclass = event.getHeader('Event-Subclass')
+            log.info(f"Event name: {name} {subclass} {type(subclass)}")
+            
+            # if type(subclass) is str:
+            #     if fnmatch.fnmatch(subclass.lower(), '*audio*fork*play'):
+            #         log.info(f"Event name: {event.getBody()}")
+            #         break
+            if name == 'SERVER_DISCONNECTED':
+                break
+    
+    def resend_audio(self, conn, uuid):
+        with connect('ws://localhost:5600') as websocket:
+            log.info("WebSocket connection established")
+            while True:
+                try:
+                    message = websocket.recv()
+                    log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
+                    self.send_freeswitch_event(conn, uuid, message)
+                except Exception as e:
+                    log.error(f"WebSocket error: {e}")
+                    break
+        
             
 
 server = socketserver.ThreadingTCPServer(('', 8040), ESLRequestHandler)
