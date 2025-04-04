@@ -22,33 +22,7 @@ log.info('yes')
 queue = Queue()
 
 class ESLRequestHandler(socketserver.BaseRequestHandler):
-    def send_freeswitch_event(self, con, uuid, base64_audio):
-        event = ESL.ESLevent("CUSTOM", "mod_audio_fork::play_audio")
-        event.addHeader("Event-Name", "CUSTOM")
-        event.addHeader("Event-Subclass", "mod_audio_fork::play_audio")
-        
-
-        # body = {
-        #     "audioContentType": "raw",
-        #     "sampleRate": 8000,
-        #     "textContent": "Hi there! How can we help?",
-        #     "file": "/tmp/7dd5e34e-5db4-4edb-a166-757e5d29b941_2.tmp.r8"
-        # }
-        event.addHeader("unique-id", uuid)
-        body = {
-            "type": "playAudio",
-            "data": {
-                "audioContentType": "raw",
-                "sampleRate": 16000,
-                "audioContent": base64_audio,
-                "textContent": "Hi there! How can we help?"
-            }
-        }
-        event.addBody(json.dumps(body))
-        res = con.sendEvent(event)
-        
-        log.info(f"Response: {res}")
-        # log.info(f"Sending FreeSWITCH event: {body.__str__()[:100]}")
+    
         
 
     def setup(self):
@@ -118,10 +92,53 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 try:
                     message = websocket.recv()
                     log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
-                    self.send_freeswitch_event(conn, uuid, message)
+                    # self.send_freeswitch_event(conn, uuid, message)
+                    self.send_text(conn, uuid, message)
                 except Exception as e:
                     log.error(f"WebSocket error: {e}")
                     break
+                
+    def send_text(self, con, uuid, base64_audio):
+        body = {
+            "type": "playAudio",
+            "data": {
+                "audioContentType": "raw",
+                "sampleRate": 16000,
+                "audioContent": base64_audio,
+                "textContent": "Hi there! How can we help?"
+            }
+        }
+        command = f"uuid_audio_fork {uuid} send_text {json.dumps(body)}"
+        response = con.api(command)
+        log.info(f"Audio fork command response: {response.getBody()}")
+        
+    def send_freeswitch_event(self, con, uuid, base64_audio):
+        event = ESL.ESLevent("CUSTOM", "mod_audio_fork::play_audio")
+        event.addHeader("Event-Name", "CUSTOM")
+        event.addHeader("Event-Subclass", "mod_audio_fork::play_audio")
+        
+
+        # body = {
+        #     "audioContentType": "raw",
+        #     "sampleRate": 8000,
+        #     "textContent": "Hi there! How can we help?",
+        #     "file": "/tmp/7dd5e34e-5db4-4edb-a166-757e5d29b941_2.tmp.r8"
+        # }
+        event.addHeader("unique-id", uuid)
+        body = {
+            "type": "playAudio",
+            "data": {
+                "audioContentType": "raw",
+                "sampleRate": 16000,
+                "audioContent": base64_audio,
+                "textContent": "Hi there! How can we help?"
+            }
+        }
+        event.addBody(json.dumps(body))
+        res = con.sendEvent(event)
+        
+        log.info(f"Response: {res}")
+        # log.info(f"Sending FreeSWITCH event: {body.__str__()[:100]}")
         
             
 
