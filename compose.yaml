@@ -6,11 +6,11 @@
 #         - subnet: 172.32.0.0/16
 
 services:
-  # wsserver:
-  #   network_mode: "host"
-  #   build:
-  #     context: ./wsserver
-  #     dockerfile: Dockerfile
+  wsserver:
+    network_mode: "host"
+    build:
+      context: ./wsserver
+      dockerfile: Dockerfile
     # networks:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.30
@@ -28,13 +28,11 @@ services:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.31
   
-  # eslcon:
-  #   network_mode: "host"
-  #   build:
-  #     context: ./ESLcon
-  #     dockerfile: Dockerfile
-  #   ports:
-  #     - "8040:8040"
+  eslcon:
+    network_mode: "host"
+    build:
+      context: ./ESLcon
+      dockerfile: Dockerfile
   
   # pysip:
   #   network_mode: "host"
