@@ -90,7 +90,9 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                     if fnmatch.fnmatch(subclass.lower(), '*audio*fork*play'):
                         log.info(f"Event name: {event.getBody()}")
                         break
-            
+                if name == 'SERVER_DISCONNECTED':
+                    break
+            con.disconnect()
             
             # with connect('ws://localhost:5600') as websocket:
             #     while True:
