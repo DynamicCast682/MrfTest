@@ -79,16 +79,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Audio fork command response: {response.getBody()}")
             
             
-            plain_events_thread = threading.Thread(target=self.plain_events, args=(con,))
-            plain_events_thread.daemon = True
-            plain_events_thread.start()
-
-            # Start resend_audio in a separate thread
-            resend_audio_thread = threading.Thread(target=self.resend_audio, args=(con, uuid))
-            resend_audio_thread.daemon = True
-            resend_audio_thread.start()
-            log.info("Both plain_events and resend_audio threads started.")
-            time.sleep(20)
+            self.resend_audio(con, uuid)
             con.disconnect()
             # /events plain CUSTOM mod_audio_fork::play_audio
             
