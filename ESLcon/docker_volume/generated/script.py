@@ -92,6 +92,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                         break
                 if name == 'SERVER_DISCONNECTED':
                     break
+                self.send_freeswitch_event(con, uuid, 'asdfasdf==')
             con.disconnect()
             
             # with connect('ws://localhost:5600') as websocket:
@@ -105,6 +106,7 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             #             log.error(f"WebSocket error: {e}")
             #             break
             log.info('END')
+            self.finish()
             
 
 server = socketserver.ThreadingTCPServer(('', 8040), ESLRequestHandler)
