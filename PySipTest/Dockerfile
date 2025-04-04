@@ -1,9 +1,9 @@
 
 
-FROM python:3.9
+FROM python:3.10.12
 
-RUN pip install PySIPio
-RUN pip install scipy
+RUN pip3 install PySIPio
+RUN pip3 install scipy
 
 COPY . /app
 
