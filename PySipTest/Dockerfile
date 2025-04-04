@@ -3,6 +3,7 @@
 FROM python:3.9
 
 RUN pip install PySIPio
+RUN pip install scipy
 
 COPY . /app
 
