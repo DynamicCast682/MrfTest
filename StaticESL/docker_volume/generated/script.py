@@ -164,6 +164,7 @@ if con.connected():
         if event:
             event_type = event.getHeader('Event-Name')
             if event_type == 'CHANNEL_CREATE':
+                log.info('CREATE CAHHNEL')
                 caller_id = event.getHeader('Caller-Caller-ID-Number')
                 destination = event.getHeader('Caller-Destination-Number')
                 uuid = event.getHeader('Channel-Call-UUID')
