@@ -19,8 +19,6 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger('ESL')
 log.info('yes')
 
-queue = Queue()
-
 class ESLRequestHandler(socketserver.BaseRequestHandler):
     def setup(self):
         log.info(f"{self.client_address} connected!")
@@ -47,23 +45,16 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             command = f"uuid_audio_fork {uuid} start http://localhost:8765 mono 16000 {json.dumps(metadate)}"
             # true true 16000
             response = con.api(command)
+            
             log.info(f"Audio fork command response: {response.getBody()}")
             
-            
-            self.resend_audio(con, uuid)
+            audio_file = '/audio_files/test_input.wav'
+            cmd = "uuid_audio {} start {}\n\n".format(uuid, audio_file)
+            con.send(cmd)
+    
             con.disconnect()
             # /events plain CUSTOM mod_audio_fork::play_audio
             
-            # with connect('ws://localhost:5600') as websocket:
-            #     while True:
-            #         try:
-            #             message = websocket.recv()
-            #             self.send_freeswitch_event(con, uuid, message)
-            #             log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
-                        
-            #         except Exception as e:
-            #             log.error(f"WebSocket error: {e}")
-            #             break
             log.info('END')
             self.finish()
             
@@ -90,9 +81,9 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 try:
                     message = websocket.recv()
                     log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
-                    # self.send_freeswitch_event(conn, uuid, message)
+                    self.send_freeswitch_event(conn, uuid, message)
                     # mod_audio_fork.c:181 mod_audio_fork ({"type":): no bug, failed sending text: "playAudio",.
-                    self.send_text(conn, uuid, message)
+                    # self.send_text(conn, uuid, message)
                 except Exception as e:
                     log.error(f"WebSocket error: {e}")
                     break

@@ -6,11 +6,16 @@
 #         - subnet: 172.32.0.0/16
 
 services:
-  wsserver:
+  pjsua:
     network_mode: "host"
     build:
-      context: ./wsserver
+      context: ./PjsuaTest
       dockerfile: Dockerfile
+  # wsserver:
+  #   network_mode: "host"
+  #   build:
+  #     context: ./wsserver
+  #     dockerfile: Dockerfile
     # networks:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.30
@@ -28,11 +33,11 @@ services:
     #   wsnetwork:
     #     ipv4_address: 172.32.0.31
   
-  eslcon:
-    network_mode: "host"
-    build:
-      context: ./ESLcon
-      dockerfile: Dockerfile
+  # eslcon:
+  #   network_mode: "host"
+  #   build:
+  #     context: ./ESLcon
+  #     dockerfile: Dockerfile
   
   # pysip:
   #   network_mode: "host"
@@ -45,13 +50,13 @@ services:
   #   build:
   #     context: ./wsserver/connectcheck
   #     dockerfile: Dockerfile
-  mrf:
-    network_mode: "host"
-    build:
-      context: .
-      dockerfile: Dockerfile
-    volumes:
-      - ./volume/copy:/copydir
+  # mrf:
+  #   network_mode: "host"
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   volumes:
+  #     - ./volume/copy:/copydir
     # ports:
     #   - "5060:5060"
     #   - "5080:5080"

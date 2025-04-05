@@ -60,6 +60,8 @@ RUN sed -i 's/<param name="ext-rtp-ip" value="\$\${local_ip_v4}"\/>/<param name=
 
 COPY ./volume/generated/default.xml /usr/local/freeswitch/conf/dialplan/default.xml
 
+COPY ./audio_files /audio_files
+
 
 
 # CMD ["python3", "script.py"]
