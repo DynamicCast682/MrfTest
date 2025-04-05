@@ -1,0 +1,8 @@
+services:
+  httpwav:
+#    network_mode: "host"
+    build:
+      context: .
+      dockerfile: ./httpwav/Dockerfile
+    ports:
+      - 2584:2584

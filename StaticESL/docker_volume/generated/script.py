@@ -170,8 +170,10 @@ if con.connected():
                 uuid = event.getHeader('Channel-Call-UUID')
                 
                 audio_file = '/audio_files/test_input.wav'
-            
-                con.execute("playback", audio_file, uuid)
+                con.execute("answer", "", uuid)
+                res = con.execute("playback", "http://localhost:2584/test_input.wav", uuid)
+                # event.
+                log.info(f"Playback response: {res}")
                 # log.info(f"Incoming call from {caller_id} to {destination}, UUID: {uuid}")
                 
                 # # Answer the call

@@ -11,6 +11,11 @@ services:
   #   build:
   #     context: ./PjsuaTest
   #     dockerfile: Dockerfile
+  httpwav:
+    network_mode: "host"
+    build:
+      context: .
+      dockerfile: ./httpwav/Dockerfile
   wsserver:
     network_mode: "host"
     build:
