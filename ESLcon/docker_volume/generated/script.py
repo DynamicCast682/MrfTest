@@ -153,6 +153,7 @@ log.info('yes')
     
 # asyncio.run(main())
 
+# https://meowpad.pw/cdn/meowpad/sounds/63686d62-goida.mp3
 # не удалять
 con = ESL.ESLconnection('213.171.8.152', '8021', 'JambonzR0ck$')
 if con.connected():
@@ -160,7 +161,6 @@ if con.connected():
     con.events('plain', 'all')
     while True:
         event = con.recvEvent()
-        print(event.__dir__())
         if event:
             event_type = event.getHeader('Event-Name')
             if event_type == 'CHANNEL_CREATE':
