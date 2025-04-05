@@ -51,7 +51,8 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             audio_file = '/audio_files/test_input.wav'
             cmd = "uuid_audio {} start {}\n\n".format(uuid, audio_file)
             con.send(cmd)
-    
+            
+            time.sleep(10)
             con.disconnect()
             # /events plain CUSTOM mod_audio_fork::play_audio
             
