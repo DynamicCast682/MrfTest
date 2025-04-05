@@ -49,8 +49,10 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
             log.info(f"Audio fork command response: {response.getBody()}")
             
             audio_file = '/audio_files/test_input.wav'
-            cmd = "uuid_audio {} start {}\n\n".format(uuid, audio_file)
-            con.send(cmd)
+            # cmd = "uuid_audio {} start {}\n\n".format(uuid, audio_file)
+            # con.send(cmd)
+            
+            con.execute("playback", audio_file, uuid)
             
             time.sleep(10)
             con.disconnect()
