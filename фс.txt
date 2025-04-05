@@ -84,3 +84,6 @@ t72LBW1q-QRXcd
 docker compose down && git pull && docker compose up --build -d
 docker compose logs eslcon -f -t
 docker compose logs wsserver -f -t
+docker compose logs -f -t
+
+cd /home/MrfTest

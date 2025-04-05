@@ -22,9 +22,6 @@ log.info('yes')
 queue = Queue()
 
 class ESLRequestHandler(socketserver.BaseRequestHandler):
-    
-        
-
     def setup(self):
         log.info(f"{self.client_address} connected!")
         fd = self.request.fileno()
@@ -93,8 +90,9 @@ class ESLRequestHandler(socketserver.BaseRequestHandler):
                 try:
                     message = websocket.recv()
                     log.info(f"Received message from WebSocket: {len(message)} {type(message)}")
-                    self.send_freeswitch_event(conn, uuid, message)
-                    # self.send_text(conn, uuid, message)
+                    # self.send_freeswitch_event(conn, uuid, message)
+                    # mod_audio_fork.c:181 mod_audio_fork ({"type":): no bug, failed sending text: "playAudio",.
+                    self.send_text(conn, uuid, message)
                 except Exception as e:
                     log.error(f"WebSocket error: {e}")
                     break
